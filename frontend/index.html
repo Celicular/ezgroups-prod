@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ezGroups - Futuristic Group Management</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">ezGroups</h1>
+            <p class="subtitle">Streamlined Group Management Interface</p>
+        </header>
+
+        <div class="admin-section">
+            <h2 class="section-title">Admin Information</h2>
+            <div class="admin-fields">
+                <input type="text" class="input-field" placeholder="Admin Name" id="adminName" required>
+                <input type="text" class="input-field" placeholder="Admin Phone Number" id="adminPhone" required>
+            </div>
+        </div>
+
+        <div class="input-method">
+            <button class="method-button active" data-method="manual">Manual Entry</button>
+            <button class="method-button" data-method="csv">CSV Upload</button>
+        </div>
+
+        <div class="group-name">
+            <input type="text" class="input-field" placeholder="Enter your group name" id="groupName">
+        </div>
+
+        <div class="table-section active">
+            <button class="button add-row-button">Add Member</button>
+            <table class="member-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone Number</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="memberTableBody">
+                    <tr>
+                        <td><input type="text" class="input-field" placeholder="Enter name"></td>
+                        <td><input type="text" class="input-field" placeholder="Enter phone number"></td>
+                        <td><button class="delete-button">Delete</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="csv-section">
+            <div class="file-upload">
+                <label for="csvFile">
+                    <span>Drop your CSV file here or click to upload</span>
+                    <small>Format: Name, Phone Number</small>
+                </label>
+                <input type="file" id="csvFile" accept=".csv">
+                <div class="file-status" id="fileStatus"></div>
+            </div>
+        </div>
+
+        <button class="button" id="submitButton">Save Group</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
